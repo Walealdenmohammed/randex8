@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- =========================================================
+       1) إعدادات الصفحة والملفات المرتبطة
+       ========================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c36">
+  <title>نظام إدارة الصيدلية – الإصدار 1.6</title>
+
+  <!-- الخطوط والتنسيقات -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- =========================================================
+       2) الغلاف الرئيسي: الشريط الجانبي + مساحة العمل
+       ========================================================= -->
+
+  <!-- =========================================================
+       شاشة تسجيل الدخول
+       ========================================================= -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand-mark">✚</div>
+      <div class="login-heading"><h1>صيدليتي</h1><p>سجّل الدخول للوصول إلى نظام الإدارة</p></div>
+      <form id="loginForm" class="login-form">
+        <div class="field"><label for="loginUsername">اسم المستخدم</label><input id="loginUsername" name="username" autocomplete="username" required placeholder="أدخل اسم المستخدم"></div>
+        <div class="field"><label for="loginPassword">كلمة المرور</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور"></div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button type="submit" class="primary-button full-width">دخول إلى النظام</button>
+      </form>
+      <div class="login-demo-note"><strong>بيانات الدخول الأولية</strong><span>اسم المستخدم: admin</span><span>كلمة المرور: Admin@123</span><small>يُنصح بتغيير كلمة المرور بعد أول دخول.</small></div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✚</div>
+        <div>
+          <strong>صيدليتي</strong>
+          <small>نظام البيع والإدارة</small>
+        </div>
+      </div>
+
+      <div class="sidebar-caption">القائمة الرئيسية</div>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> لوحة التحكم</button>
+        <button class="nav-link" data-page="sales"><span>▣</span> نقطة البيع</button>
+        <button class="nav-link" data-page="products"><span>▤</span> المنتجات والمخزون</button>
+        <button class="nav-link" data-page="purchases"><span>⇩</span> المشتريات</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> العملاء</button>
+        <button class="nav-link" data-page="suppliers"><span>♧</span> الموردون</button>
+        <button class="nav-link" data-page="expenses"><span>↗</span> المصروفات</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> التقارير</button>
+        <button class="nav-link" data-page="shifts"><span>◷</span> الورديات</button>
+        <button class="nav-link" data-page="cash"><span>▣</span> الخزينة</button>
+        <button class="nav-link admin-only" data-page="audit"><span>☷</span> سجل العمليات</button>
+        <button class="nav-link admin-only" data-page="users"><span>♙</span> إدارة المستخدمين</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status"><i></i><span>النظام يعمل محلياً</span></div>
+        <button class="logout-button" id="logoutButton">↪ تسجيل الخروج</button>
+        <small>الإصدار التجريبي 1.4</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <!-- =====================================================
+           3) الشريط العلوي
+           ===================================================== -->
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة">☰</button>
+          <div>
+            <div class="eyebrow">نظام الإدارة الصيدلانية</div>
+            <h1 id="pageTitle">لوحة التحكم</h1>
+          </div>
+        </div>
+        <div class="topbar-end">
+          <span class="today" id="todayLabel"></span>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">م</div>
+            <div><strong id="currentUserName">مدير الصيدلية</strong><small id="currentUserRole">المسؤول</small></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           4) محتوى الصفحات
+           ===================================================== -->
+      <div class="content">
+
+        <!-- لوحة التحكم -->
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div>
+              <h2>مرحباً بك 👋</h2>
+              <p>إليك ملخص أداء الصيدلية وحركة المبيعات والمخزون.</p>
+            </div>
+            <button class="primary-button" data-go="sales">＋ عملية بيع جديدة</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon teal">↗</div><span>مبيعات اليوم</span><strong id="statSales">0.00 ر.س</strong><small class="muted">إجمالي الفواتير المسجلة</small></article>
+            <article class="stat-card"><div class="stat-icon blue">▤</div><span>عدد المنتجات</span><strong id="statProducts">0</strong><small class="muted">منتج في قاعدة البيانات</small></article>
+            <article class="stat-card"><div class="stat-icon orange">!</div><span>مخزون منخفض</span><strong id="statLowStock">0</strong><small class="muted">منتجات تحتاج إعادة طلب</small></article>
+            <article class="stat-card"><div class="stat-icon purple">▣</div><span>فواتير اليوم</span><strong id="statInvoices">0</strong><small class="muted">عدد عمليات البيع</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>آخر المبيعات</h3><p>أحدث الفواتير المسجلة</p></div><button class="text-button" data-go="reports">عرض التقارير</button></div>
+              <div class="table-wrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>عدد الأصناف</th><th>الإجمالي</th></tr></thead><tbody id="recentSalesBody"></tbody></table></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>تنبيهات المخزون</h3><p>أصناف وصلت إلى حد إعادة الطلب</p></div><span class="soft-badge warning">متابعة</span></div>
+              <div id="lowStockList" class="alert-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- نقطة البيع -->
+        <section class="page" id="page-sales">
+          <div class="section-intro"><div><h2>نقطة البيع</h2><p>ابحث عن المنتج وأضفه إلى الفاتورة ثم أكمل عملية البيع.</p></div></div>
+          <div class="pos-layout">
+            <article class="panel product-picker">
+              <div class="field"><label for="saleSearch">البحث عن منتج وإضافته للفاتورة</label><div class="barcode-input-row"><input id="saleSearch" type="search" placeholder="اسم المنتج أو امسح الباركود..."><button type="button" class="secondary-button scan-barcode-btn" id="scanInvoiceBarcode">▦ مسح وإضافة للفاتورة</button></div><small class="field-hint">امسح باركود الصنف لإضافته مباشرة إلى الفاتورة الحالية.</small></div>
+              <div id="saleProductList" class="sale-product-list"></div>
+            </article>
+            <article class="panel invoice-panel">
+              <div class="panel-heading"><div><h3>الفاتورة الحالية</h3><p id="invoiceNumber">فاتورة جديدة</p></div><button class="text-button" id="clearCart">تفريغ</button></div>
+              <div class="field"><label for="saleCustomer">العميل (اختياري)</label><input id="saleCustomer" placeholder="اسم العميل"></div>
+              <div class="table-wrap cart-table"><table><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th></th></tr></thead><tbody id="cartBody"></tbody></table></div>
+              <div class="totals">
+                <div><span>الإجمالي قبل الضريبة</span><strong id="subtotal">0.00 ر.س</strong></div>
+                <div><span>ضريبة القيمة المضافة (15%)</span><strong id="tax">0.00 ر.س</strong></div>
+                <div class="grand-total"><span>الإجمالي شامل الضريبة</span><strong id="grandTotal">0.00 ر.س</strong></div>
+              </div>
+              <button class="primary-button full-width" id="completeSale">إتمام البيع وحفظ الفاتورة</button>
+              <p class="form-note">تنبيه: هذه نسخة أولية؛ إعدادات الضريبة والفوترة تحتاج مراجعة قبل الاستخدام التجاري.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- المنتجات -->
+        <section class="page" id="page-products">
+          <div class="section-intro"><div><h2>المنتجات والمخزون</h2><p>إدارة الأصناف والأسعار والكميات وتواريخ الصلاحية.</p></div><button class="primary-button" id="addProductBtn">＋ إضافة منتج</button></div>
+          <article class="panel">
+            <div class="toolbar"><input id="productSearch" type="search" placeholder="ابحث باسم المنتج أو الباركود..."><span id="productCount" class="muted"></span></div>
+            <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>الباركود</th><th>التصنيف</th><th>سعر البيع</th><th>الكمية</th><th>الصلاحية</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <!-- المشتريات -->
+        <section class="page" id="page-purchases">
+          <div class="section-intro"><div><h2>المشتريات</h2><p>تسجيل توريد المخزون من الموردين.</p></div><button class="primary-button" id="addPurchaseBtn">＋ تسجيل مشتريات</button></div>
+          <article class="panel"><div class="panel-heading"><div><h3>سجل المشتريات</h3><p>عمليات التوريد المسجلة</p></div></div>
+            <div class="toolbar filter-toolbar"><input id="purchaseSearch" type="search" placeholder="ابحث برقم العملية أو المورد أو المنتج..."><input id="purchaseFrom" type="date" aria-label="من تاريخ"><input id="purchaseTo" type="date" aria-label="إلى تاريخ"></div><div class="table-wrap"><table><thead><tr><th>رقم العملية</th><th>التاريخ</th><th>المورد</th><th>المنتج</th><th>الكمية</th><th>التكلفة</th><th>الإجراءات</th></tr></thead><tbody id="purchasesBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <!-- العملاء -->
+        <section class="page" id="page-customers">
+          <div class="section-intro"><div><h2>العملاء</h2><p>قاعدة بيانات العملاء وسجل تعاملاتهم.</p></div><button class="primary-button" id="addCustomerBtn">＋ إضافة عميل</button></div>
+          <article class="panel"><div class="toolbar filter-toolbar"><input id="customerSearch" type="search" placeholder="ابحث باسم العميل أو الهاتف أو البريد..."></div><div class="table-wrap"><table><thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>البريد الإلكتروني</th><th>تاريخ الإضافة</th><th>الإجراءات</th></tr></thead><tbody id="customersBody"></tbody></table></div></article>
+        </section>
+
+        <!-- الموردون -->
+        <section class="page" id="page-suppliers">
+          <div class="section-intro"><div><h2>الموردون</h2><p>بيانات الموردين ووسائل التواصل.</p></div><button class="primary-button" id="addSupplierBtn">＋ إضافة مورد</button></div>
+          <article class="panel"><div class="toolbar filter-toolbar"><input id="supplierSearch" type="search" placeholder="ابحث باسم المورد أو الهاتف أو البريد..."></div><div class="table-wrap"><table><thead><tr><th>اسم المورد</th><th>رقم الهاتف</th><th>البريد الإلكتروني</th><th>ملاحظات</th><th>الإجراءات</th></tr></thead><tbody id="suppliersBody"></tbody></table></div></article>
+        </section>
+
+        <!-- المصروفات -->
+        <section class="page" id="page-expenses">
+          <div class="section-intro"><div><h2>المصروفات</h2><p>تسجيل المصروفات التشغيلية ومتابعتها.</p></div><button class="primary-button" id="addExpenseBtn">＋ إضافة مصروف</button></div>
+          <article class="panel"><div class="toolbar filter-toolbar"><input id="expenseSearch" type="search" placeholder="ابحث ببند المصروف أو التصنيف أو الملاحظات..."><input id="expenseFrom" type="date" aria-label="من تاريخ"><input id="expenseTo" type="date" aria-label="إلى تاريخ"></div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>البند</th><th>التصنيف</th><th>المبلغ</th><th>ملاحظات</th><th>الإجراءات</th></tr></thead><tbody id="expensesBody"></tbody></table></div></article>
+        </section>
+
+
+        <!-- إدارة المستخدمين -->
+        <section class="page" id="page-users">
+          <div class="section-intro"><div><h2>إدارة المستخدمين</h2><p>إنشاء حسابات الموظفين وتحديد أدوارهم وحالة حساباتهم.</p></div><button class="primary-button" id="addUserBtn">＋ إضافة مستخدم</button></div>
+          <article class="panel"><div class="panel-heading"><div><h3>حسابات النظام</h3><p>يمكن للمدير إضافة المستخدمين وتفعيلهم أو تعطيلهم.</p></div><span class="soft-badge">للمدير فقط</span></div>
+            <div class="toolbar filter-toolbar"><input id="userSearch" type="search" placeholder="ابحث باسم الموظف أو اسم المستخدم أو الدور..."></div><div class="table-wrap"><table><thead><tr><th>اسم الموظف</th><th>اسم المستخدم</th><th>الدور</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+          </article>
+          <p class="security-note">ملاحظة أمنية: إدارة الحسابات في هذه النسخة محلية وتجريبية. لا تستخدمها لحماية بيانات حقيقية قبل نقل المصادقة والصلاحيات إلى خادم آمن.</p>
+        </section>
+
+        <!-- الورديات -->
+        <section class="page" id="page-shifts">
+          <div class="section-intro"><div><h2>إدارة الورديات</h2><p>فتح وردية للكاشير ومتابعة وقت البداية والنهاية وفروقات النقدية.</p></div></div>
+          <div class="stats-grid"><article class="stat-card"><span>حالة الوردية</span><strong id="shiftStatus">لا توجد وردية مفتوحة</strong></article><article class="stat-card"><span>الرصيد النقدي المتوقع</span><strong id="shiftExpected">0.00 ر.س</strong></article><article class="stat-card"><span>مبيعات الوردية</span><strong id="shiftSales">0.00 ر.س</strong></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3>الوردية الحالية</h3><p id="shiftDetails">لا توجد وردية نشطة حالياً.</p></div><div class="inline-actions"><button class="primary-button" id="openShiftBtn">فتح وردية</button><button class="secondary-button" id="closeShiftBtn">إغلاق الوردية</button></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>سجل الورديات</h3><p>الورديات السابقة والحالية</p></div></div><div class="toolbar filter-toolbar"><input id="shiftSearch" type="search" placeholder="ابحث برقم الوردية أو الموظف أو الحالة..."></div><div class="table-wrap"><table><thead><tr><th>رقم</th><th>المستخدم</th><th>البداية</th><th>النهاية</th><th>رصيد البداية</th><th>المتوقع</th><th>الفعلي</th><th>الفرق</th><th>الحالة</th></tr></thead><tbody id="shiftsBody"></tbody></table></div></article>
+        </section>
+
+        <!-- الخزينة -->
+        <section class="page" id="page-cash">
+          <div class="section-intro"><div><h2>الخزينة</h2><p>متابعة المقبوضات والمدفوعات وحركة النقدية داخل الوردية.</p></div><button class="primary-button" id="addCashMovementBtn">＋ سند قبض / صرف</button></div>
+          <div class="stats-grid"><article class="stat-card"><span>الرصيد الحالي</span><strong id="cashBalance">0.00 ر.س</strong></article><article class="stat-card"><span>إجمالي المقبوضات</span><strong id="cashIn">0.00 ر.س</strong></article><article class="stat-card"><span>إجمالي المدفوعات</span><strong id="cashOut">0.00 ر.س</strong></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3>حركة الخزينة</h3><p>تشمل مبيعات النقدية وسندات القبض والصرف</p></div></div><div class="toolbar filter-toolbar"><input id="cashSearch" type="search" placeholder="ابحث بنوع الحركة أو البيان أو المستخدم..."><input id="cashFrom" type="date" aria-label="من تاريخ"><input id="cashTo" type="date" aria-label="إلى تاريخ"></div><div class="table-wrap"><table><thead><tr><th>التاريخ والوقت</th><th>النوع</th><th>البيان</th><th>المستخدم</th><th>المبلغ</th></tr></thead><tbody id="cashMovementsBody"></tbody></table></div></article>
+        </section>
+
+        <!-- سجل العمليات -->
+        <section class="page" id="page-audit">
+          <div class="section-intro"><div><h2>سجل العمليات</h2><p>تتبع تسجيل الدخول والبيع والإضافة والتعديل والحذف والعمليات المالية.</p></div><button class="secondary-button" id="exportAuditBtn">تصدير السجل CSV</button></div>
+          <article class="panel"><div class="toolbar filter-toolbar"><input id="auditSearch" type="search" placeholder="ابحث باسم المستخدم أو نوع العملية..."><input id="auditFrom" type="date" aria-label="من تاريخ"><input id="auditTo" type="date" aria-label="إلى تاريخ"><span id="auditCount" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>العملية</th><th>القسم</th><th>التفاصيل</th></tr></thead><tbody id="auditBody"></tbody></table></div></article>
+        </section>
+
+        <!-- التقارير -->
+        <section class="page" id="page-reports">
+          <div class="section-intro"><div><h2>التقارير والتحليلات</h2><p>ملخص المبيعات والمخزون والمصروفات خلال الفترة المسجلة.</p></div><button class="secondary-button" id="printReport">طباعة التقرير</button></div>
+          <div class="stats-grid report-stats">
+            <article class="stat-card"><span>إجمالي المبيعات</span><strong id="reportSales">0.00 ر.س</strong></article>
+            <article class="stat-card"><span>إجمالي المصروفات</span><strong id="reportExpenses">0.00 ر.س</strong></article>
+            <article class="stat-card"><span>قيمة المخزون بسعر التكلفة</span><strong id="reportStock">0.00 ر.س</strong></article>
+            <article class="stat-card"><span>صافي تشغيلي تقديري</span><strong id="reportNet">0.00 ر.س</strong></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-heading"><div><h3>ملخص المبيعات حسب اليوم</h3><p>آخر سبعة أيام</p></div></div><div id="salesChart" class="bar-chart"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>ملخص المخزون</h3><p>توزيع حالة المنتجات</p></div></div><div id="stockSummary" class="summary-list"></div></article>
+          </div>
+          <article class="panel report-table-panel"><div class="panel-heading"><div><h3>تفاصيل الفواتير</h3><p>سجل عمليات البيع</p></div></div><div class="toolbar filter-toolbar report-filters"><input id="reportSearch" type="search" placeholder="ابحث برقم الفاتورة أو اسم العميل..."><input id="reportFrom" type="date" aria-label="من تاريخ التقرير"><input id="reportTo" type="date" aria-label="إلى تاريخ التقرير"><button class="small-action" id="clearReportFilters" type="button">مسح الفلاتر</button></div><div class="table-wrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>العميل</th><th>عدد الأصناف</th><th>الإجمالي</th><th>الإجراءات</th></tr></thead><tbody id="reportSalesBody"></tbody></table></div></article>
+        </section>
+      </div>
+      <footer class="footer">© <span id="yearLabel"></span> صيدليتي — نموذج أولي لإدارة الصيدلية</footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       5) نافذة النماذج المنبثقة
+       ========================================================= -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><h3 id="modalTitle">إضافة سجل</h3><button class="icon-button" id="modalClose" aria-label="إغلاق">×</button></div>
+      <form id="modalForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-button" id="modalCancel">إلغاء</button><button type="submit" class="primary-button">حفظ البيانات</button></div></form>
+    </div>
+  </div>
+
+  <!-- ماسح الباركود بالكاميرا -->
+  <div class="scanner-backdrop" id="barcodeScanner" hidden>
+    <section class="scanner-panel" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
+      <div class="modal-heading"><h3 id="scannerTitle">مسح الباركود بالكاميرا</h3><button type="button" class="icon-button" id="closeScanner" aria-label="إغلاق">×</button></div>
+      <div class="scanner-view"><video id="barcodeVideo" autoplay muted playsinline></video><span class="scanner-guide"></span></div>
+      <p id="scannerStatus" class="scanner-status">وجّه الكاميرا نحو الباركود. سيظل الماسح مفتوحاً لإضافة عدة منتجات؛ اضغط موافق عند الانتهاء.</p>
+      <button type="button" class="secondary-button full-width" id="cancelScanner">موافق وإغلاق الماسح</button>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       6) ملفات JavaScript
+       ========================================================= -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
