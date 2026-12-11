@@ -1,0 +1,8 @@
+{
+  "appId": "com.walealdenmohammed.randex1",
+  "appName": "RANDEX PH",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
